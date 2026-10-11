@@ -19,7 +19,8 @@ Não tem build, dependências nem servidor: o único recurso externo são as fon
 | --- | --- |
 | `assets/video/` | `reset.mp4`, o vídeo de apresentação do kit. |
 | `assets/img/site/` | Recortes usados na página: `hero-kit.jpg` (topo) e `garrafas.jpg` (chamada final). |
-| `assets/img/depoimentos/` | `feedback-cliente.jpeg`, usado na seção de feedback. |
+| `assets/img/depoimentos/` | `feedback-01.jpeg` a `feedback-07.jpeg`, os feedbacks do carrossel, na ordem em que aparecem. |
+| `assets/img/logo/` | `logo.jpeg`, o logo original da Protein House. A página usa o recorte `assets/img/site/logo.jpg` (topo, rodapé e ícone da aba). |
 | `assets/img/stories/` | Artes verticais (900 × 1600) para stories e status. Não aparecem na página. |
 | `assets/img/feed/` | Artes quadradas (1254 × 1254) para o feed. Não aparecem na página. |
 
@@ -43,7 +44,7 @@ Quase tudo que muda com frequência está no objeto `CONFIG`, no começo do [scr
 | --- | --- |
 | `whatsapp` | Número que recebe os pedidos, só dígitos, no formato internacional (`55` + DDD + número). |
 | `message` | Mensagem que já chega escrita na conversa do WhatsApp. |
-| `price` | Preço em reais, sem centavos. Aparece no hero, no selo, no CTA final e na barra fixa. |
+| `price` | Preço em reais, sem centavos. Aparece só na chamada final da página. |
 | `videoSrc` | Caminho do vídeo (ex.: `'reset.mp4'`). Vazio = sem vídeo. |
 | `videoPoster` | Imagem de capa do vídeo (opcional). |
 | `showVideoPlaceholder` | Sem vídeo: `true` mostra o bloco "vídeo chegando em breve", `false` esconde a seção inteira. |
@@ -67,9 +68,11 @@ Para um botão mandar uma mensagem diferente da padrão, adicione `data-msg`:
 
 O vídeo atual é o `assets/video/reset.mp4`. Para trocar, substitua o arquivo por outro com o mesmo nome (formato vertical, 9:16, MP4) ou salve com outro nome e ajuste `videoSrc`. Para mostrar uma capa antes do play, coloque uma imagem em `assets/img/site/` e preencha `videoPoster` com o caminho dela.
 
-### Trocar o feedback
+### Adicionar ou trocar feedbacks
 
-A seção "Feedback de cliente" mostra a imagem `assets/img/depoimentos/feedback-cliente.jpeg` e duas frases copiadas dela. Ao trocar a imagem, atualize também as frases e o texto alternativo (`alt`) na seção `FEEDBACK` do [index.html](index.html).
+A seção "Feedback de clientes" é um carrossel com as imagens de `assets/img/depoimentos/`. Cada imagem é um bloco `<li class="fb-slide">` na seção `FEEDBACK (carrossel)` do [index.html](index.html).
+
+Para adicionar um feedback, salve a imagem na pasta (ex.: `feedback-08.jpeg`), copie um bloco `fb-slide` e ajuste os dois caminhos, o `width`, o `height` e o texto alternativo (`alt`), que deve resumir o que a cliente escreveu. A ordem dos blocos é a ordem do carrossel. As duas frases em destaque abaixo do carrossel foram copiadas das imagens 01 e 02.
 
 ## Rastreamento
 
@@ -81,6 +84,7 @@ A página não instala nenhuma ferramenta de métricas, mas já dispara eventos 
 | `click_instagram` | Clique no link do Instagram no rodapé. | |
 | `video_play` | Primeira vez que o vídeo é reproduzido. | |
 | `select_forma_de_tomar` | Troca de aba em "como tomar". | `forma` |
+| `feedback_carrossel` | Clique nas setas do carrossel de feedbacks. | `direcao` |
 | `open_faq` | Abertura de uma pergunta do FAQ. | `pergunta` |
 | `scroll_50`, `scroll_90` | Rolagem até 50% e 90% da página. | |
 

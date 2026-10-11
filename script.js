@@ -8,7 +8,7 @@ const CONFIG = {
   // Mensagem que já chega pronta no WhatsApp
   message: 'Oi! Vim pelo site e quero garantir o meu Kit Reset 🌿',
 
-  // Preço exibido em todos os lugares da página (só os reais)
+  // Preço exibido na chamada final da página (só os reais)
   price: '50',
 
   // Vídeo: coloque o caminho do arquivo (ex.: 'assets/video/reset.mp4') e, se quiser, uma capa
@@ -26,6 +26,8 @@ const CONFIG = {
 (function () {
   'use strict';
   document.body.classList.remove('no-js');
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Rastreamento (GA4 / GTM / Meta Pixel, se instalados) ---------- */
   function track(event, params) {
@@ -95,9 +97,8 @@ const CONFIG = {
   onScroll();
 
   /* ---------- Animações de entrada ---------- */
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
@@ -116,6 +117,30 @@ const CONFIG = {
     }, { threshold: 0.4 });
     dio.observe(days);
   } else { days.classList.add('is-on'); }
+
+  /* ---------- Carrossel de feedbacks ---------- */
+  const fbTrack = document.getElementById('fbTrack');
+  const fbPrev = document.getElementById('fbPrev');
+  const fbNext = document.getElementById('fbNext');
+  if (fbTrack && fbPrev && fbNext) {
+    const fbStep = function () {
+      const slide = fbTrack.querySelector('.fb-slide');
+      return slide ? slide.getBoundingClientRect().width + 16 : fbTrack.clientWidth;
+    };
+    const fbUpdate = function () {
+      fbPrev.disabled = fbTrack.scrollLeft <= 4;
+      fbNext.disabled = fbTrack.scrollLeft >= fbTrack.scrollWidth - fbTrack.clientWidth - 4;
+    };
+    const fbGo = function (dir) {
+      fbTrack.scrollBy({ left: dir * fbStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      track('feedback_carrossel', { direcao: dir > 0 ? 'proximo' : 'anterior' });
+    };
+    fbPrev.addEventListener('click', function () { fbGo(-1); });
+    fbNext.addEventListener('click', function () { fbGo(1); });
+    fbTrack.addEventListener('scroll', fbUpdate, { passive: true });
+    window.addEventListener('resize', fbUpdate);
+    fbUpdate();
+  }
 
   /* ---------- Abas "como tomar" (acessíveis por teclado) ---------- */
   const tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
