@@ -11,8 +11,8 @@ const CONFIG = {
   // Preço exibido em todos os lugares da página (só os reais)
   price: '50',
 
-  // Vídeo: coloque o caminho do arquivo (ex.: 'reset.mp4') e, se quiser, uma capa
-  videoSrc: 'reset.mp4',
+  // Vídeo: coloque o caminho do arquivo (ex.: 'assets/video/reset.mp4') e, se quiser, uma capa
+  videoSrc: 'assets/video/reset.mp4',
   videoPoster: '',
   // Enquanto não tiver vídeo: true mostra o espaço "vídeo chegando", false esconde a seção
   showVideoPlaceholder: true,

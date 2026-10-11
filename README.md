@@ -2,7 +2,7 @@
 
 Landing page do **Kit Reset**, o protocolo de 5 dias da Protein House POA (5 bebidas funcionais com chá verde, chá preto, hibisco e malva). A página apresenta o produto e leva o visitante a fazer o pedido pelo WhatsApp.
 
-Não tem build, dependências nem servidor: as ilustrações são SVG embutidos e o único recurso externo são as fontes do Google Fonts.
+Não tem build, dependências nem servidor: o único recurso externo são as fontes do Google Fonts.
 
 ## Arquivos
 
@@ -11,9 +11,19 @@ Não tem build, dependências nem servidor: as ilustrações são SVG embutidos 
 | [index.html](index.html) | Estrutura e textos da página. |
 | [styles.css](styles.css) | Todo o visual: cores, fontes, layout e animações. |
 | [script.js](script.js) | Configuração (`CONFIG`) e comportamento: links do WhatsApp, vídeo, abas, FAQ e rastreamento. |
-| `reset.mp4` | Vídeo de apresentação do kit. |
+| [assets/](assets/) | Imagens e vídeo, organizados por tipo (veja abaixo). |
 
-Os quatro precisam ficar na mesma pasta.
+### Pasta `assets`
+
+| Pasta | O que tem |
+| --- | --- |
+| `assets/video/` | `reset.mp4`, o vídeo de apresentação do kit. |
+| `assets/img/site/` | Recortes usados na página: `hero-kit.jpg` (topo) e `garrafas.jpg` (chamada final). |
+| `assets/img/depoimentos/` | `feedback-cliente.jpeg`, usado na seção de feedback. |
+| `assets/img/stories/` | Artes verticais (900 × 1600) para stories e status. Não aparecem na página. |
+| `assets/img/feed/` | Artes quadradas (1254 × 1254) para o feed. Não aparecem na página. |
+
+Os recortes de `site/` foram feitos a partir de `stories/kit-reset-5-dias.jpeg` e `feed/seu-reset-comeca-agora.jpeg`.
 
 ## Como ver a página
 
@@ -45,7 +55,7 @@ As cores, fontes e raios de borda são variáveis CSS no bloco `TOKENS`, no topo
 
 ### Botões do WhatsApp
 
-Qualquer link com o atributo `data-wa` vira um botão de WhatsApp automaticamente: o script preenche o `href` com o número e a mensagem do `CONFIG`. O valor do atributo identifica o botão nos relatórios (`topo`, `hero`, `video`, `passo-1`, `final`, `rodape`, `barra-fixa`).
+Qualquer link com o atributo `data-wa` vira um botão de WhatsApp automaticamente: o script preenche o `href` com o número e a mensagem do `CONFIG`. O valor do atributo identifica o botão nos relatórios (`topo`, `hero`, `video`, `feedback`, `passo-1`, `final`, `rodape`, `barra-fixa`).
 
 Para um botão mandar uma mensagem diferente da padrão, adicione `data-msg`:
 
@@ -55,7 +65,11 @@ Para um botão mandar uma mensagem diferente da padrão, adicione `data-msg`:
 
 ### Trocar o vídeo
 
-O vídeo atual é o `reset.mp4`. Para trocar, substitua o arquivo por outro com o mesmo nome (formato vertical, 9:16, MP4) ou salve com outro nome e ajuste `videoSrc`. Para mostrar uma capa antes do play, coloque uma imagem na pasta e preencha `videoPoster: 'capa.jpg'`.
+O vídeo atual é o `assets/video/reset.mp4`. Para trocar, substitua o arquivo por outro com o mesmo nome (formato vertical, 9:16, MP4) ou salve com outro nome e ajuste `videoSrc`. Para mostrar uma capa antes do play, coloque uma imagem em `assets/img/site/` e preencha `videoPoster` com o caminho dela.
+
+### Trocar o feedback
+
+A seção "Feedback de cliente" mostra a imagem `assets/img/depoimentos/feedback-cliente.jpeg` e duas frases copiadas dela. Ao trocar a imagem, atualize também as frases e o texto alternativo (`alt`) na seção `FEEDBACK` do [index.html](index.html).
 
 ## Rastreamento
 
@@ -78,7 +92,7 @@ https://SEU-DOMINIO/?utm_source=instagram&utm_content=stories
 
 ## Publicação
 
-Por ser um arquivo estático, serve em qualquer hospedagem (Netlify, Vercel, GitHub Pages, Cloudflare Pages ou um servidor comum): envie a pasta inteira (`index.html`, `styles.css`, `script.js` e `reset.mp4`).
+Por ser um arquivo estático, serve em qualquer hospedagem (Netlify, Vercel, GitHub Pages, Cloudflare Pages ou um servidor comum): envie a pasta inteira (`index.html`, `styles.css`, `script.js` e `assets/`).
 
 Antes de publicar:
 
@@ -93,4 +107,4 @@ Antes de publicar:
 - **Sem JavaScript**, o conteúdo aparece normalmente, mas os botões de WhatsApp não funcionam, porque os links são montados pelo script.
 - O preço também está escrito no HTML (`<span data-price>50</span>`) como valor inicial e é substituído pelo `CONFIG.price` quando a página carrega. Ao mudar o preço, basta alterar o `CONFIG`.
 - As animações respeitam a preferência `prefers-reduced-motion` do sistema.
-- As garrafas são um desenho SVG (`<symbol id="bottle">`), não fotos do produto.
+- As garrafas da linha do tempo "Dia 1 a Dia 5" são um desenho SVG (`<symbol id="bottle">`). As demais imagens são as artes da pasta `assets`.

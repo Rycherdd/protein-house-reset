@@ -148,27 +148,11 @@ p { margin: 0; }
   background: var(--paper); border: 1px solid var(--line);
 }
 
-/* visual das garrafas */
-.hero__visual { position: relative; aspect-ratio: 1 / 1; max-width: 560px; justify-self: center; width: 100%; }
-.hero__disc {
-  position: absolute; inset: 6% 6% 10%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #F9E7B8 0%, var(--cream-2) 58%, transparent 72%);
-}
-.hero__ring { position: absolute; inset: 2% 2% 6%; border-radius: 50%; border: 1.5px solid rgba(166, 206, 57, .55); }
-.bottles { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12%; }
-.bottles .bottle { width: 17%; margin-inline: -1.2%; filter: drop-shadow(0 18px 18px rgba(14, 39, 26, .22)); transform-origin: bottom center; }
-.bottles .bottle:nth-child(1) { transform: translateY(-4%) scale(.86); }
-.bottles .bottle:nth-child(2) { transform: translateY(-1%) scale(.94); }
-.bottles .bottle:nth-child(3) { transform: scale(1.06); z-index: 2; }
-.bottles .bottle:nth-child(4) { transform: translateY(-1%) scale(.94); }
-.bottles .bottle:nth-child(5) { transform: translateY(-4%) scale(.86); }
-.leaf { position: absolute; color: var(--leaf); opacity: .9; }
-.leaf--a { width: 22%; left: 0; top: 30%; transform: rotate(-30deg); }
-.leaf--b { width: 16%; right: 2%; top: 18%; transform: rotate(40deg) scaleX(-1); color: var(--lime); }
-.leaf--c { width: 14%; right: 6%; bottom: 14%; transform: rotate(-70deg); }
+/* foto do kit */
+.hero__visual { position: relative; max-width: 560px; justify-self: center; width: 100%; margin-bottom: 3rem; }
+.hero__photo { width: 100%; height: auto; border-radius: calc(var(--radius) + 10px); box-shadow: var(--shadow); }
 .sticker {
-  position: absolute; right: 2%; top: 6%;
+  position: absolute; right: -3%; top: -7%;
   width: 28%; aspect-ratio: 1; border-radius: 50%;
   background: var(--forest); color: var(--paper);
   display: grid; place-items: center; text-align: center;
@@ -179,14 +163,14 @@ p { margin: 0; }
 .sticker b span { display: inline; font: inherit; letter-spacing: inherit; text-transform: none; }
 .sticker > div > span { display: block; font-size: clamp(.62rem, 1.2vw, .78rem); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .hero__script {
-  position: absolute; left: 4%; bottom: 2%;
+  position: absolute; left: 4%; bottom: -2.9rem;
   font-family: var(--f-script); font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--leaf);
   transform: rotate(-6deg);
 }
 
 @media (max-width: 900px) {
   .hero__grid { grid-template-columns: 1fr; }
-  .hero__visual { max-width: min(440px, 78vw); order: -1; margin-bottom: -12px; }
+  .hero__visual { max-width: min(440px, 86vw); order: -1; margin-top: 14px; margin-bottom: 2.6rem; }
   .hero h1 { margin-top: 12px; }
   .hero__lead { max-width: none; }
 }
@@ -368,6 +352,16 @@ section { position: relative; }
 @media (max-width: 900px) { .benefits { grid-template-columns: 1fr 1fr; } .forwho { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .benefits, .results { grid-template-columns: 1fr; } }
 
+/* ---------- FEEDBACK ---------- */
+.feedback { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.feedback__img { margin: 0; }
+.feedback__img img { width: 100%; height: auto; border-radius: calc(var(--radius) + 6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+.feedback__quote { margin: 24px 0 0; padding-left: 20px; border-left: 3px solid var(--lime); }
+.feedback__quote p { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.3; color: var(--paper); }
+.feedback__quote p + p { margin-top: 10px; }
+.feedback .btn { margin-top: 26px; }
+@media (max-width: 860px) { .feedback { grid-template-columns: 1fr; } .feedback__img { max-width: 460px; } }
+
 /* ---------- 04 COMO CHEGA ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
 .step {
@@ -418,13 +412,12 @@ section { position: relative; }
 
 /* ---------- CTA FINAL ---------- */
 .final { text-align: center; padding: clamp(72px, 10vw, 130px) 0; background: var(--forest); color: var(--cream); overflow: hidden; }
-.final__script { font-family: var(--f-script); font-size: clamp(2.2rem, 5vw, 3.4rem); color: var(--lime); line-height: 1; }
+.final .final__script { font-family: var(--f-script); font-size: clamp(2.2rem, 5vw, 3.4rem); color: var(--lime); line-height: 1; }
 .final h2 { font-size: clamp(2.2rem, 5.4vw, 4rem); color: var(--paper); font-weight: 800; margin: 10px auto 18px; max-width: 16ch; }
 .final p { color: rgba(245,239,225,.8); font-size: 1.1rem; max-width: 46ch; margin-inline: auto; }
 .final .price { justify-content: center; color: var(--paper); margin: 28px 0 22px; }
 .final .price__label { color: rgba(245,239,225,.7); }
-.final .bottles-row { display: flex; justify-content: center; gap: 4px; margin: 0 auto 34px; max-width: 320px; }
-.final .bottles-row .bottle { width: 18%; }
+.final__photo { width: min(520px, 100%); height: auto; margin: 0 auto 34px; border-radius: var(--radius); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
 
 /* ---------- RODAPÉ ---------- */
 footer { background: var(--forest-2); color: rgba(245,239,225,.7); padding: 40px 0 120px; font-size: .9rem; }
