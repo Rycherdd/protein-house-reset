@@ -1,0 +1,178 @@
+/* =========================================================
+   CONFIGURAÇÃO · edite aqui
+   ========================================================= */
+const CONFIG = {
+  // Número no formato internacional, só dígitos (55 + DDD + número)
+  whatsapp: '5551996668068',
+
+  // Mensagem que já chega pronta no WhatsApp
+  message: 'Oi! Vim pelo site e quero garantir o meu Kit Reset 🌿',
+
+  // Preço exibido em todos os lugares da página (só os reais)
+  price: '50',
+
+  // Vídeo: coloque o caminho do arquivo (ex.: 'reset.mp4') e, se quiser, uma capa
+  videoSrc: 'reset.mp4',
+  videoPoster: '',
+  // Enquanto não tiver vídeo: true mostra o espaço "vídeo chegando", false esconde a seção
+  showVideoPlaceholder: true,
+
+  // Textos de entrega (confirme com a Protein House)
+  deliveryArea: 'Porto Alegre e região',
+  pickup: 'combinada pelo WhatsApp',
+  deliveryTime: 'combinado na hora do pedido'
+};
+
+(function () {
+  'use strict';
+  document.body.classList.remove('no-js');
+
+  /* ---------- Rastreamento (GA4 / GTM / Meta Pixel, se instalados) ---------- */
+  function track(event, params) {
+    params = params || {};
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: event }, params));
+      if (typeof window.gtag === 'function') window.gtag('event', event, params);
+      if (typeof window.fbq === 'function' && event === 'click_whatsapp') window.fbq('track', 'Contact', params);
+    } catch (e) { /* sem rastreamento instalado */ }
+  }
+
+  /* ---------- Origem do visitante (ex.: ?utm_source=instagram&utm_content=stories) ---------- */
+  const qs = new URLSearchParams(location.search);
+  const origem = qs.get('utm_content') || qs.get('utm_source') || '';
+
+  /* ---------- Links do WhatsApp ---------- */
+  function waLink(msg) {
+    return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
+  }
+  document.querySelectorAll('[data-wa]').forEach(function (el) {
+    el.href = waLink(el.dataset.msg || CONFIG.message);
+    el.target = '_blank';
+    el.rel = 'noopener';
+    el.addEventListener('click', function () {
+      track('click_whatsapp', { botao: el.dataset.wa, origem: origem || 'direto' });
+    });
+  });
+  document.querySelectorAll('[data-track]').forEach(function (el) {
+    el.addEventListener('click', function () { track('click_' + el.dataset.track); });
+  });
+
+  /* ---------- Textos configuráveis ---------- */
+  document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = CONFIG.price; });
+  const setText = function (sel, txt) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = txt; }); };
+  setText('[data-delivery-area]', CONFIG.deliveryArea);
+  setText('[data-pickup]', CONFIG.pickup);
+  setText('[data-delivery-time]', CONFIG.deliveryTime);
+  const y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  /* ---------- Vídeo ---------- */
+  const videoSec = document.getElementById('video');
+  const frame = document.getElementById('videoFrame');
+  if (CONFIG.videoSrc) {
+    const v = document.createElement('video');
+    v.src = CONFIG.videoSrc;
+    if (CONFIG.videoPoster) v.poster = CONFIG.videoPoster;
+    v.controls = true;
+    v.playsInline = true;
+    v.preload = 'metadata';
+    v.setAttribute('aria-label', 'Vídeo de apresentação do Kit Reset');
+    frame.innerHTML = '';
+    frame.appendChild(v);
+    let tracked = false;
+    v.addEventListener('play', function () {
+      if (!tracked) { track('video_play'); tracked = true; }
+    });
+  } else if (!CONFIG.showVideoPlaceholder) {
+    videoSec.hidden = true;
+  }
+
+  /* ---------- Topo com borda ao rolar ---------- */
+  const topbar = document.getElementById('topbar');
+  const onScroll = function () { topbar.classList.toggle('is-scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Animações de entrada ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- Linha do tempo dos 5 dias ---------- */
+  const days = document.getElementById('days');
+  if ('IntersectionObserver' in window) {
+    const dio = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { days.classList.add('is-on'); dio.disconnect(); }
+    }, { threshold: 0.4 });
+    dio.observe(days);
+  } else { days.classList.add('is-on'); }
+
+  /* ---------- Abas "como tomar" (acessíveis por teclado) ---------- */
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    track('select_forma_de_tomar', { forma: tab.id.replace('tab-', '') });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      let n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  /* ---------- FAQ: abre um por vez ---------- */
+  const faqs = document.querySelectorAll('.faq details');
+  faqs.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) {
+        faqs.forEach(function (o) { if (o !== d) o.open = false; });
+        track('open_faq', { pergunta: d.querySelector('summary').textContent });
+      }
+    });
+  });
+
+  /* ---------- Barra fixa: aparece depois do hero, some no CTA final ---------- */
+  const bar = document.getElementById('stickybar');
+  const barBtn = bar.querySelector('a');
+  const hero = document.querySelector('.hero');
+  const finalSec = document.querySelector('.final');
+  let heroVisible = true, finalVisible = false;
+  function updateBar() {
+    const show = !heroVisible && !finalVisible;
+    bar.classList.toggle('is-visible', show);
+    bar.setAttribute('aria-hidden', String(!show));
+    barBtn.tabIndex = show ? 0 : -1;
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; updateBar(); }, { threshold: 0.05 }).observe(hero);
+    new IntersectionObserver(function (en) { finalVisible = en[0].isIntersecting; updateBar(); }, { threshold: 0.2 }).observe(finalSec);
+  }
+
+  /* ---------- Rolagem até o fim (engajamento) ---------- */
+  let marks = { 50: false, 90: false };
+  window.addEventListener('scroll', function () {
+    const pct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100;
+    [50, 90].forEach(function (m) { if (!marks[m] && pct >= m) { marks[m] = true; track('scroll_' + m); } });
+  }, { passive: true });
+})();
