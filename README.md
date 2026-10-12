@@ -18,7 +18,7 @@ Não tem build, dependências nem servidor: o único recurso externo são as fon
 | Pasta | O que tem |
 | --- | --- |
 | `assets/video/` | `reset.mp4`, o vídeo de apresentação do kit. |
-| `assets/img/site/` | Recortes usados na página: `hero-kit.jpg` (topo), `garrafas.jpg` (chamada final) e `dia-1.jpg` a `dia-5.jpg` (uma garrafa por dia na linha do tempo, recortadas de `garrafas.jpg`). |
+| `assets/img/site/` | Recortes usados na página: `hero-kit.jpg` (topo), `garrafas.jpg` (chamada final) e `dia-1.webp` a `dia-5.webp` (uma garrafa por dia na linha do tempo, recortadas de `garrafas.jpg` com fundo transparente). |
 | `assets/img/depoimentos/` | `feedback-01.jpeg` a `feedback-07.jpeg`, os feedbacks do carrossel, na ordem em que aparecem. |
 | `assets/img/logo/` | `logo.jpeg`, o logo original da Protein House. A página usa o recorte `assets/img/site/logo.jpg` (topo, rodapé e ícone da aba). |
 | `assets/img/stories/` | Artes verticais (900 × 1600) para stories e status. Não aparecem na página. |
