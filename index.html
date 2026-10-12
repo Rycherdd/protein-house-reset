@@ -24,37 +24,9 @@
 <body class="no-js">
 
   <!-- =========================================================
-       SPRITES SVG (garrafa, ícones)
+       SPRITES SVG (ícones)
        ========================================================= -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="tea" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#C98B22"/>
-        <stop offset=".45" stop-color="#EDB64C"/>
-        <stop offset="1" stop-color="#B97A17"/>
-      </linearGradient>
-      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#fff" stop-opacity=".0"/>
-        <stop offset=".22" stop-color="#fff" stop-opacity=".55"/>
-        <stop offset=".3" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <symbol id="bottle" viewBox="0 0 60 170">
-      <rect x="19" y="2" width="22" height="16" rx="3" fill="#161616"/>
-      <rect x="19" y="13" width="22" height="2" fill="#2b2b2b"/>
-      <path d="M22 18h16v8c0 4 12 9 12 18v116a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V44c0-9 12-14 12-18z" fill="url(#tea)"/>
-      <path d="M22 18h16v8c0 4 12 9 12 18v116a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V44c0-9 12-14 12-18z" fill="url(#glass)"/>
-      <rect x="13" y="74" width="34" height="66" rx="3" fill="#F7F1E3"/>
-      <circle cx="30" cy="84" r="4" fill="none" stroke="#2F6B45" stroke-width="1"/>
-      <path d="M28.5 85.5c1.5-3 3-3.5 4-4" stroke="#2F6B45" stroke-width="1" fill="none"/>
-      <text x="30" y="101" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="10" fill="#173D2A">RESET</text>
-      <rect x="18" y="106" width="24" height="5" rx="2.5" fill="#173D2A"/>
-      <rect x="18" y="115" width="20" height="1.6" rx=".8" fill="#9BB08F"/>
-      <rect x="18" y="119" width="22" height="1.6" rx=".8" fill="#9BB08F"/>
-      <rect x="18" y="123" width="17" height="1.6" rx=".8" fill="#9BB08F"/>
-      <rect x="18" y="127" width="21" height="1.6" rx=".8" fill="#9BB08F"/>
-      <rect x="18" y="133" width="24" height="2.4" rx="1.2" fill="#173D2A"/>
-    </symbol>
     <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
@@ -230,11 +202,11 @@
         </div>
 
         <div class="days" id="days" aria-label="Protocolo de 5 dias">
-          <div class="day"><svg class="bottle" viewBox="0 0 60 170" aria-hidden="true"><use href="#bottle"/></svg><div class="day__pin"></div><span class="day__label">Dia 1</span></div>
-          <div class="day"><svg class="bottle" viewBox="0 0 60 170" aria-hidden="true"><use href="#bottle"/></svg><div class="day__pin"></div><span class="day__label">Dia 2</span></div>
-          <div class="day"><svg class="bottle" viewBox="0 0 60 170" aria-hidden="true"><use href="#bottle"/></svg><div class="day__pin"></div><span class="day__label">Dia 3</span></div>
-          <div class="day"><svg class="bottle" viewBox="0 0 60 170" aria-hidden="true"><use href="#bottle"/></svg><div class="day__pin"></div><span class="day__label">Dia 4</span></div>
-          <div class="day"><svg class="bottle" viewBox="0 0 60 170" aria-hidden="true"><use href="#bottle"/></svg><div class="day__pin"></div><span class="day__label">Dia 5</span></div>
+          <div class="day"><img class="bottle" src="assets/img/site/dia-1.jpg" width="180" height="580" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 1</span></div>
+          <div class="day"><img class="bottle" src="assets/img/site/dia-2.jpg" width="180" height="580" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 2</span></div>
+          <div class="day"><img class="bottle" src="assets/img/site/dia-3.jpg" width="180" height="580" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 3</span></div>
+          <div class="day"><img class="bottle" src="assets/img/site/dia-4.jpg" width="180" height="580" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 4</span></div>
+          <div class="day"><img class="bottle" src="assets/img/site/dia-5.jpg" width="180" height="580" loading="lazy" alt=""><div class="day__pin"></div><span class="day__label">Dia 5</span></div>
         </div>
 
         <div class="ways">

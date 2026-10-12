@@ -18,7 +18,7 @@ Não tem build, dependências nem servidor: o único recurso externo são as fon
 | Pasta | O que tem |
 | --- | --- |
 | `assets/video/` | `reset.mp4`, o vídeo de apresentação do kit. |
-| `assets/img/site/` | Recortes usados na página: `hero-kit.jpg` (topo) e `garrafas.jpg` (chamada final). |
+| `assets/img/site/` | Recortes usados na página: `hero-kit.jpg` (topo), `garrafas.jpg` (chamada final) e `dia-1.jpg` a `dia-5.jpg` (uma garrafa por dia na linha do tempo, recortadas de `garrafas.jpg`). |
 | `assets/img/depoimentos/` | `feedback-01.jpeg` a `feedback-07.jpeg`, os feedbacks do carrossel, na ordem em que aparecem. |
 | `assets/img/logo/` | `logo.jpeg`, o logo original da Protein House. A página usa o recorte `assets/img/site/logo.jpg` (topo, rodapé e ícone da aba). |
 | `assets/img/stories/` | Artes verticais (900 × 1600) para stories e status. Não aparecem na página. |
@@ -111,4 +111,4 @@ Antes de publicar:
 - **Sem JavaScript**, o conteúdo aparece normalmente, mas os botões de WhatsApp não funcionam, porque os links são montados pelo script.
 - O preço também está escrito no HTML (`<span data-price>50</span>`) como valor inicial e é substituído pelo `CONFIG.price` quando a página carrega. Ao mudar o preço, basta alterar o `CONFIG`.
 - As animações respeitam a preferência `prefers-reduced-motion` do sistema.
-- As garrafas da linha do tempo "Dia 1 a Dia 5" são um desenho SVG (`<symbol id="bottle">`). As demais imagens são as artes da pasta `assets`.
+- Todas as imagens da página vêm das artes da pasta `assets`; os únicos desenhos em SVG são os ícones.
